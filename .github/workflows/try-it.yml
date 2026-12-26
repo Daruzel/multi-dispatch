@@ -1,0 +1,35 @@
+name: Try it
+on:
+  workflow_dispatch:
+    inputs:
+      services:
+        description: "[multi: website, app, server] What to deploy"
+        type: string
+        default: website
+
+permissions:
+  contents: read
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      services: ${{ steps.pick.outputs.json }}
+      any: ${{ steps.pick.outputs.any }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pick
+        uses: ./
+        with:
+          value: ${{ inputs.services }}
+          allowed: website, app, server
+
+  deploy:
+    needs: pick
+    if: needs.pick.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: ${{ fromJSON(needs.pick.outputs.services) }}
+    steps:
+      - run: echo "Pretending to deploy ${{ matrix.service }}"

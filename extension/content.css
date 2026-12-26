@@ -1,0 +1,71 @@
+[data-multi-dispatch-hidden] {
+  display: none !important;
+}
+
+.multi-dispatch {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  width: 100%;
+  color: var(--fgColor-default, #1f2328);
+  font-size: 14px;
+}
+
+.multi-dispatch legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.multi-dispatch-options {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--borderColor-default, #d1d9e0);
+  border-radius: 6px;
+}
+
+.multi-dispatch-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.multi-dispatch-options label:hover {
+  background: var(--bgColor-muted, #f6f8fa);
+}
+
+.multi-dispatch-options input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--bgColor-accent-emphasis, #0969da);
+}
+
+.multi-dispatch-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.multi-dispatch-count {
+  color: var(--fgColor-muted, #59636e);
+}
+
+.multi-dispatch-toggle {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--fgColor-accent, #0969da);
+  font: inherit;
+  cursor: pointer;
+}
+
+.multi-dispatch-toggle:hover {
+  text-decoration: underline;
+}

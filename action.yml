@@ -1,0 +1,19 @@
+name: Multi Dispatch
+description: Turn a comma-separated workflow input into a checked list for matrices and conditions.
+inputs:
+  value:
+    description: The input to read, for example inputs.services.
+    required: true
+  allowed:
+    description: Comma-separated options that are accepted. The step fails on anything else.
+    required: true
+outputs:
+  json:
+    description: The selected options as a JSON array, for fromJSON.
+  count:
+    description: How many options were selected.
+  any:
+    description: "'true' if at least one option was selected."
+runs:
+  using: node24
+  main: action/index.mjs

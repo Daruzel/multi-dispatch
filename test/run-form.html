@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- A stand-in for GitHub's "Run workflow" panel, with the attributes the extension relies on. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Run workflow</title>
+    <style>
+      body { margin: 0; background: #818b98; font: 14px/1.5 -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; color: #1f2328; }
+      [role="dialog"] { box-sizing: border-box; width: 480px; min-height: 100vh; margin-left: auto; padding: 16px; background: #fff; }
+      h1 { font-size: 14px; margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid #d1d9e0; }
+      form > div { margin-bottom: 16px; }
+      form > div > label { display: block; font-weight: 600; margin-bottom: 4px; }
+      .TextInput-wrapper { display: flex; overflow: hidden; height: 32px; border: 1px solid #d1d9e0; border-radius: 6px; }
+      .TextInput-wrapper input { flex: 1; border: 0; padding: 0 12px; font: inherit; }
+      .caption { font-size: 12px; color: #59636e; }
+      button[type="submit"] { font: inherit; font-weight: 500; color: #fff; background: #1f883d; border: 1px solid #1f232826; border-radius: 6px; padding: 5px 16px; }
+    </style>
+  </head>
+  <body>
+    <div role="dialog" aria-label="Run workflow">
+      <h1>Run workflow</h1>
+      <form action="/o/r/actions/manual" method="post">
+        <input type="hidden" name="branch" value="main">
+        <div>
+          <label for="a">[multi: website, app, server] What to deploy</label>
+          <span class="TextInput-wrapper"><input id="a" type="text" name="inputs[services]" value="website" required></span>
+          <span class="caption">services</span>
+        </div>
+        <div>
+          <label for="b">Release notes</label>
+          <span class="TextInput-wrapper"><input id="b" type="text" name="inputs[notes]"></span>
+          <span class="caption">notes</span>
+        </div>
+        <div>
+          <label for="c">[multi: eu, us] Region</label>
+          <span class="TextInput-wrapper"><input id="c" type="text" name="inputs[region]" value="asia"></span>
+          <span class="caption">region</span>
+        </div>
+        <button type="submit">Run workflow</button>
+      </form>
+    </div>
+  </body>
+</html>

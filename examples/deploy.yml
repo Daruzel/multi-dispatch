@@ -1,0 +1,33 @@
+name: Deploy
+on:
+  workflow_dispatch:
+    inputs:
+      services:
+        description: "[multi: website, app, server] What to deploy"
+        type: string
+        default: website
+
+permissions: {}
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      services: ${{ steps.pick.outputs.json }}
+      any: ${{ steps.pick.outputs.any }}
+    steps:
+      - id: pick
+        uses: Daruzel/multi-dispatch@v1
+        with:
+          value: ${{ inputs.services }}
+          allowed: website, app, server
+
+  deploy:
+    needs: pick
+    if: needs.pick.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: ${{ fromJSON(needs.pick.outputs.services) }}
+    steps:
+      - run: echo "Deploying ${{ matrix.service }}"

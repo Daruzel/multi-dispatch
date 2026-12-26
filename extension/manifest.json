@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Multi Dispatch for GitHub Actions",
+  "version": "0.1.0",
+  "description": "Pick several options at once in GitHub's Run workflow form.",
+  "icons": { "128": "icon.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ]
+}
