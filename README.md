@@ -13,9 +13,9 @@ GitHub's `choice` input lets you pick one option only ([actions/runner#2076](htt
 
 It is not in the Chrome Web Store yet. In Chrome or another Chromium browser:
 
-1. Download `multi-dispatch-extension.zip` from the [latest release](https://github.com/Daruzel/multi-dispatch/releases/latest) and unzip it.
+1. Download **Source code (zip)** from the [latest release](https://github.com/Daruzel/multi-dispatch/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and select the unzipped folder.
+3. Choose **Load unpacked** and select the `extension` folder inside it.
 
 ## Use it
 
@@ -35,7 +35,7 @@ Then read it in a job. [`examples/deploy.yml`](examples/deploy.yml) has the full
 
 ```yaml
 - id: pick
-  uses: Daruzel/multi-dispatch@v1
+  uses: Daruzel/multi-dispatch@v1.0.0
   with:
     value: ${{ inputs.services }}
     allowed: website, app, server

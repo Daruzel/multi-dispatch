@@ -17,7 +17,7 @@ jobs:
       any: ${{ steps.pick.outputs.any }}
     steps:
       - id: pick
-        uses: Daruzel/multi-dispatch@v1
+        uses: Daruzel/multi-dispatch@v1.0.0
         with:
           value: ${{ inputs.services }}
           allowed: website, app, server
