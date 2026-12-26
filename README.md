@@ -7,7 +7,15 @@ GitHub's `choice` input lets you pick one option only ([actions/runner#2076](htt
 - a **browser extension** that shows a text input as checkboxes
 - an **action** that checks the selection and turns it into a list for a matrix
 
-> Prototype. Not published yet: `Daruzel/multi-dispatch@v1` does not exist until the first release.
+![GitHub's Run workflow form with checkboxes for website, app and server, two of them ticked](docs/form.png)
+
+## Install the extension
+
+It is not in the Chrome Web Store yet. In Chrome or another Chromium browser:
+
+1. Download `multi-dispatch-extension.zip` from the [latest release](https://github.com/Daruzel/multi-dispatch/releases/latest) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Choose **Load unpacked** and select the unzipped folder.
 
 ## Use it
 
@@ -51,10 +59,6 @@ People without the extension see a normal text box and can type `website,server`
 ## Privacy
 
 The extension runs on github.com pages. It asks for no extra permissions, makes no network requests and stores nothing.
-
-## Try the extension locally
-
-Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `extension` folder.
 
 ## Tests
 
